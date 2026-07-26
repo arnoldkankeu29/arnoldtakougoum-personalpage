@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  =========================================================
+   MY PERSONAL PAGE  ·  ODSA 2026 · Programming Department
+  =========================================================
+   This page is MINE. Here's the loop you'll live in today:
+
+     1. Change something in this file
+     2. Save it  (Ctrl+S  /  Cmd+S on Mac)
+     3. Refresh the browser
+     4. See your change. Repeat.
+
+   Everything you need to change is marked with ✏️ EDIT.
+   You cannot break anything that a Ctrl+Z can't fix. Go.
+  =========================================================
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ✏️ EDIT: this is the text on the browser tab. Put YOUR name. -->
+    <title>Arnold Ronyl Takougoum Kankeu — ODSA 2026</title>
+
+    <!-- The ODSA logo, shown as the little icon next to the tab title above. -->
+    <link rel="icon" type="image/webp" href="logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           🎨 THEME PANEL — the fun part.
+           Change ONE value, save, refresh. Whole new page.
+           ============================================= */
+        :root {
+            /* The main color of the page. Try one of these: */
+            --accent: #b3202f;
+
+            --background: #fffdfa;   /* the page background */
+            --text: #1c2333;         /* the color of your words */
+
+            /* The shape of your photo:
+               50%  = circle
+               20px = squircle (rounded square)
+               0    = square  */
+            --photo-shape: 50%;
+        }
+
+        /* 🎨 EXTRA TOKENS — I added these to round out the palette
+           and typography beyond the four starter variables above.
+           Same idea: change a value, save, refresh. */
+        :root {
+            --muted: #5c6270;          /* softer text, for captions and taglines */
+            --hairline: #e4ddce;       /* thin divider lines */
+            --paper-raised: #ffffff;   /* card surfaces slightly lighter than the page */
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+        }
+
+        :root {
+            --rainbow-1: #e63946; /* red */
+            --rainbow-2: #f77f00; /* orange */
+            --rainbow-3: #f2c94c; /* yellow */
+            --rainbow-4: #2a9d8f; /* teal */
+            --rainbow-5: #0077b6; /* blue */
+            --rainbow-6: #7b2cbf; /* purple */
+        }
+        * {
+            box-sizing: border-box;
+        }
+
+        /* The whole page: font, colors, one centered column.
+           "max-width" keeps lines short and easy to read;
+           "margin: 0 auto" centers the column on the screen. */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--background);
+            color: var(--text);
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 60px 24px 40px;
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* BACKGROUND — a chart grid behind the whole page, like
+           graph paper on a medical monitor. */
+        html {
+            background-color: var(--background);
+            background-image:
+                radial-gradient(560px 400px at 50% 130px, rgba(179, 32, 47, 0.08), transparent 70%),
+                repeating-linear-gradient(to right, rgba(28, 35, 51, 0.10) 0, rgba(28, 35, 51, 0.10) 1px, transparent 1px, transparent 120px),
+                repeating-linear-gradient(to bottom, rgba(28, 35, 51, 0.10) 0, rgba(28, 35, 51, 0.10) 1px, transparent 1px, transparent 120px),
+                repeating-linear-gradient(to right, rgba(28, 35, 51, 0.055) 0, rgba(28, 35, 51, 0.055) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(to bottom, rgba(28, 35, 51, 0.055) 0, rgba(28, 35, 51, 0.055) 1px, transparent 1px, transparent 24px),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120' viewBox='0 0 300 120'%3E%3Cpath d='M0,60 L110,60 L120,60 L128,20 L138,100 L148,40 L156,60 L300,60' fill='none' stroke='%23b3202f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.06'/%3E%3C/svg%3E");
+            background-repeat: no-repeat, repeat, repeat, repeat, repeat, repeat;
+            background-attachment: fixed;
+        }
+
+        /* CORNER MARKS — thin bracket marks in the four corners of
+           the viewport.*/
+        .corner-mark {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            border: 1px solid rgba(28, 35, 51, 0.22);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .corner-mark.top-left     { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .corner-mark.top-right    { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+        .corner-mark.bottom-left  { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+        .corner-mark.bottom-right { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+        @media (max-width: 700px) {
+            .corner-mark { display: none; }
+        }
+
+        /* SIDE ORNAMENTS — a square sitting quietly in the side
+           margin */
+        .deco-square {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+            top: 58%;
+            right: 34px;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(123, 44, 191, 0.28);
+            transform: rotate(12deg);
+        }
+        @media (max-width: 900px) {
+            .deco-square { display: none; }
+        }
+
+        footer {
+            position: relative;
+        }
+
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 1px;
+            background: var(--accent);
+            margin-right: 8px;
+            vertical-align: middle;
+            opacity: 0.7;
+        }
+
+        .eyebrow--red    { color: var(--rainbow-1); }
+        .eyebrow--red::before    { background: var(--rainbow-1); }
+        .eyebrow--orange { color: var(--rainbow-2); }
+        .eyebrow--orange::before { background: var(--rainbow-2); }
+        .eyebrow--yellow { color: var(--rainbow-3); }
+        .eyebrow--yellow::before { background: var(--rainbow-3); }
+        .eyebrow--teal   { color: var(--rainbow-4); }
+        .eyebrow--teal::before   { background: var(--rainbow-4); }
+        .eyebrow--blue   { color: var(--rainbow-5); }
+        .eyebrow--blue::before   { background: var(--rainbow-5); }
+        .eyebrow--purple { color: var(--rainbow-6); }
+        .eyebrow--purple::before { background: var(--rainbow-6); }
+
+        /* Your photo. "border-radius" is what rounds the corners —
+           it reads its value from the THEME PANEL above. */
+        .profile-photo {
+            width: 148px;
+            height: 148px;
+            border-radius: var(--photo-shape);
+            object-fit: cover;              /* crops instead of squishing */
+            border: 3px solid var(--background);
+            outline: 1px solid var(--hairline);
+            box-shadow: 0 8px 28px -12px rgba(28, 35, 51, 0.35);
+            background-color: #e5e5e5;      /* shows as a gray box until your photo loads */
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* The top of the page, all centered. Position: relative so
+           the ring decoration below can be placed exactly behind
+           the photo. */
+        header {
+            text-align: center;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        /* The little SVG icons that replace emoji throughout the
+           page — sized and aligned to sit inline with text, colored
+           with currentColor so each one can be tinted individually. */
+        .icon {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 3px;
+            color: var(--accent);
+        }
+
+        /* The ODSA logo + cohort caption, sitting above the photo. */
+        .cohort-badge {
+            margin-bottom: 18px;
+        }
+        .cohort-logo {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 8px;
+        }
+        .cohort-caption {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin: 0;
+            display: inline-block;
+            background: linear-gradient(90deg,
+                var(--rainbow-1), var(--rainbow-2), var(--rainbow-3),
+                var(--rainbow-4), var(--rainbow-5), var(--rainbow-6));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Your name — the biggest text on the page. */
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 2.4rem;
+            letter-spacing: -0.01em;
+            margin: 22px 0 6px 0;
+        }
+
+        /* The short line under your name. */
+        .tagline {
+            color: var(--muted);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.05rem;
+            margin-top: 0;
+            max-width: 440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- ✏️ SIGNATURE ELEMENT ---
+           A single heartbeat line under the header. --accent everywhere else on
+           the page. It draws itself once when the page loads. */
+        .pulse-line {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            height: 32px;
+            margin: 28px auto 0;
+        }
+        .pulse-line path {
+            fill: none;
+            stroke: url(#pulseRainbow);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 620;
+            stroke-dashoffset: 620;
+            animation: draw-pulse 1.8s ease-out 0.2s forwards;
+        }
+        @keyframes draw-pulse {
+            to { stroke-dashoffset: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pulse-line path {
+                animation: none;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        section {
+            margin-top: 50px;
+        }
+
+        /* Section titles, with a thin line underneath. */
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.35rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 10px;
+            margin: 0 0 18px 0;
+        }
+
+        .eyebrow {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        p {
+            margin: 0 0 14px 0;
+        }
+
+        /* All links share the accent color. */
+        a {
+            color: var(--accent);
+            text-decoration-color: rgba(179, 32, 47, 0.35);
+            text-underline-offset: 3px;
+        }
+        a:hover, a:focus-visible {
+            text-decoration-color: var(--accent);
+        }
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        /* A bit of breathing room between list items. */
+        li {
+            margin-bottom: 12px;
+            padding-left: 18px;
+            position: relative;
+        }
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.65em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.55;
+        }
+
+        /* Work cards: the two live projects, presented like small
+           data cards rather than a plain link list. */
+        .work-card {
+            background: var(--paper-raised);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+        .work-card::before { content: none; }
+        .work-card h3 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            margin: 0 0 4px 0;
+        }
+        .work-card p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin: 0 0 8px 0;
+        }
+        .work-card a {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+
+        /* Skill tags — small, quiet, grouped. */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0;
+        }
+        .skill-list li {
+            margin: 0;
+            padding: 7px 14px 7px 12px;
+            background: var(--paper-raised);
+            border: 1px solid var(--hairline);
+            border-left: 3px solid var(--rainbow-1);
+            border-radius: 20px;
+            font-size: 0.86rem;
+        }
+        .skill-list li::before { content: none; }
+        /* cycle the left-border color through the rainbow */
+        .skill-list li:nth-child(6n+2) { border-left-color: var(--rainbow-2); }
+        .skill-list li:nth-child(6n+3) { border-left-color: var(--rainbow-3); }
+        .skill-list li:nth-child(6n+4) { border-left-color: var(--rainbow-4); }
+        .skill-list li:nth-child(6n+5) { border-left-color: var(--rainbow-5); }
+        .skill-list li:nth-child(6n+6) { border-left-color: var(--rainbow-6); }
+
+        /* The contact list: no bullets, just clean lines. */
+        .contact-list {
+            list-style: none;
+            padding: 0;
+
+        }
+        .contact-list li::before { content: none; }
+        .contact-list li {
+            padding-left: 0;
+        }
+
+        blockquote {
+            margin: 0 0 14px 0;
+            padding-left: 16px;
+            border-left: 2px solid var(--accent);
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* The little sign-off at the bottom. */
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 60px;
+            border-top: 1px solid var(--hairline);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Corner marks — decorative only, framing the viewport
+         like crop marks on a printed page. See .corner-mark above. -->
+    <div class="corner-mark top-left" aria-hidden="true"></div>
+    <div class="corner-mark top-right" aria-hidden="true"></div>
+    <div class="corner-mark bottom-left" aria-hidden="true"></div>
+    <div class="corner-mark bottom-right" aria-hidden="true"></div>
+
+    <!-- 🎨 A square sitting in the window margin. Decorative only. -->
+    <div class="deco-square" aria-hidden="true"></div>
+
+    <!-- ============================================= -->
+    <!-- 1. PHOTO + NAME                               -->
+    <!--                                               -->
+    <!-- ✏️ EDIT: add your photo in 3 steps:           -->
+    <!--   a) Pick a photo of yourself                 -->
+    <!--   b) Rename the file to exactly:  photo.jpg   -->
+    <!--      ⚠️ check the ending! If your file is     -->
+    <!--      .png / .jpeg / .HEIC, either rename it   -->
+    <!--      or change "photo.jpg" below to match.    -->
+    <!--   c) Put it in the SAME FOLDER as this file   -->
+    <!--      (right next to index.html, not Downloads)-->
+    <!-- Until then, a gray box holds its place.       -->
+    <!-- ============================================= -->
+    <header>
+        <!-- ✏️ EDIT: the ODSA logo, sitting above your photo. -->
+        <div class="cohort-badge">
+            <img src="logo.webp" alt="ODSA logo" class="cohort-logo">
+            <p class="cohort-caption">ODSA '26 · Batch of Legacy</p>
+        </div>
+
+        <img src="Me.png" alt="A photo of Arnold" class="profile-photo">
+
+        <!-- ✏️ EDIT: your actual name goes here. -->
+        <h1>TAKOUGOUM KANKEU Arnold Ronyl</h1>
+
+        <!-- ✏️ EDIT: one line about you.
+             e.g. "Future engineer from Bamenda 🇨🇲"  -->
+        <p class="tagline">Student at Open Dreams · &ldquo;Do not become a man of success, but a man of value.&rdquo;</p>
+
+        <!-- signature element: draws once on load, see .pulse-line above -->
+        <svg class="pulse-line" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="pulseRainbow" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" style="stop-color: var(--rainbow-1)" />
+                    <stop offset="20%" style="stop-color: var(--rainbow-2)" />
+                    <stop offset="40%" style="stop-color: var(--rainbow-3)" />
+                    <stop offset="60%" style="stop-color: var(--rainbow-4)" />
+                    <stop offset="80%" style="stop-color: var(--rainbow-5)" />
+                    <stop offset="100%" style="stop-color: var(--rainbow-6)" />
+                </linearGradient>
+            </defs>
+            <path d="M0,16 L80,16 L96,16 L104,4 L114,28 L124,10 L132,16 L220,16 L228,16 L236,4 L246,28 L256,10 L264,16 L300,16" />
+        </svg>
+    </header>
+
+    <!-- ============================================= -->
+    <!-- 2. ABOUT ME                                   -->
+    <!-- ✏️ EDIT: 2–4 honest sentences about yourself. -->
+    <!-- Imagine an admission officer is reading this  -->
+    <!-- — but write like you talk. Where are you from?-->
+    <!-- What drives you? What are you proud of?       -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--red">Profile</span>
+        <h2>Hello!
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-2);" aria-hidden="true">
+                <path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12" />
+                <path d="M11 12V4.5a1.5 1.5 0 0 1 3 0V12" />
+                <path d="M14 12V5.5a1.5 1.5 0 0 1 3 0V12" />
+                <path d="M17 12V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.6-3.9L5 12.5c-.4-1 .1-1.9 1-2.1.7-.2 1.4.1 1.8.8L9 13" />
+            </svg>
+        </h2>
+        <p>
+            I'm Arnold, Cameroonian, and a student at the Open Dreams Summer Academy. I'm curious about
+            how data can actually change what happens to people and not just describe it.
+            A lot of my time goes into pulling health data apart to see what it's really
+            saying, and lately, into learning to build the software that puts that data
+            in front of the people who need it.
+        </p>
+        <p>
+            Right now I'm learning to build software — HTML, CSS, Git —
+            and this page is one of the things I have already built.
+            And rest assured, it will not be the last.
+        </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 3. WHERE I'VE STUDIED                         -->
+    <!-- ✏️ EDIT: your school(s), most recent first.   -->
+    <!-- Copy the <li> block to add another school.    -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--orange">Education</span>
+        <h2>Where I've studied</h2>
+        <ul>
+            <li>
+                <strong>Saint Benedict Catholic Bilingual College</strong><br>
+                Science track — Mathematics, Physics, Computer Science, Biology &amp; Chemistry
+            </li>
+        </ul>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4. WHEN I'M NOT STUDYING                      -->
+    <!-- ✏️ EDIT: your hobbies — real ones. Delete     -->
+    <!-- lines you don't need, copy a line to add more.-->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--yellow">Outside class</span>
+        <h2>When I'm not studying</h2>
+        <ul>
+            <li>Gaming, browsing, and reading — roughly in that order of intensity</li>
+            <li>Real conversations, the kind that end in laughter or actually go somewhere</li>
+            <li>Most of all, time shared with friends — a good game, a good talk, a good laugh; that's the summary of what I value</li>
+        </ul>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5. WHAT'S NEXT FOR ME                         -->
+    <!-- ✏️ EDIT: your ambitions. Dream field? Dream   -->
+    <!-- school? A problem you want to solve? Dream    -->
+    <!-- big — that's the point of this section.       -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--teal">Trajectory</span>
+        <h2>What's next for me</h2>
+        <p>
+            I intend to study <strong>Data Engineering</strong> — because
+            in health, the data that could save a life often exists,
+            it's just unused, unlinked, or unreachable when it matters most.
+            That gap between data collected and data acted on is what I want
+            to close.
+        </p>
+        <p>
+            By the end of this summer, I will have built and shipped a
+            role-based access application for the NBV ChildRecovery
+            Foundation. After that? Watch this space.
+        </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5B. MY WORK                                   -->
+    <!-- ✏️ EDIT: added this section — swap in your    -->
+    <!-- own projects as you build more of them.       -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--blue">Work</span>
+        <h2>Some of what I've built</h2>
+        <div class="work-card">
+            <h3>Hypertension Dashboard</h3>
+            <p>Visualizing the silent crisis of hypertension in Cameroon.</p>
+            <a href="https://arnoldkankeu29.github.io/" target="_blank" rel="noopener">arnoldkankeu29.github.io →</a>
+        </div>
+        <div class="work-card">
+            <h3>Health Data Blog</h3>
+            <p>Writing on health data, one dataset and one story at a time.</p>
+            <a href="https://medium.com/@arnoldkankeu29/" target="_blank" rel="noopener">medium.com/@arnoldkankeu29 →</a>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5C. SKILLS                                    -->
+    <!-- ✏️ EDIT: added this section — keep this list  -->
+    <!-- growing as you pick up new tools.              -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--purple">Toolkit</span>
+        <h2>Skills</h2>
+        <ul class="skill-list">
+            <li>Data Analysis</li>
+            <li>Data Visualization</li>
+            <li>AI Prompting &amp; Prompt Engineering</li>
+            <li>HTML &amp; CSS</li>
+            <li>Git</li>
+            <li>Data Storytelling</li>
+        </ul>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5D. LANGUAGES                                 -->
+    <!-- ✏️ EDIT: added this section — update if you    -->
+    <!-- pick up another language.                     -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--red">Languages</span>
+        <h2>Languages</h2>
+        <ul class="skill-list">
+            <li>French — Native</li>
+            <li>English — Medium of education</li>
+        </ul>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 6. SAY HELLO                                  -->
+    <!-- ✏️ EDIT: my real links in.                   -->
+    <!-- line for a network you don't use. The text    -->
+    <!-- between the tags is what people SEE — the     -->
+    <!-- href="" part is where clicking takes them.    -->
+    <!-- ============================================= -->
+    <section>
+        <span class="eyebrow eyebrow--orange">Contact</span>
+        <h2>Say hello</h2>
+        <p>The best way to reach me is on WhatsApp — I read everything.</p>
+        <ul class="contact-list">
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-4);" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <a href="https://wa.me/237622166835" target="_blank" rel="noopener">WhatsApp - +237 622 166 835</a>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-2);" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                </svg>
+                <a href="https://instagram.com/Arnold._TKG" target="_blank" rel="noopener">Instagram — @Arnold._TKG</a>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-5);" aria-hidden="true">
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="18" cy="18" r="3" />
+                    <path d="M8.6 10.5 15.4 7.5M8.6 13.5 15.4 16.5" />
+                </svg>
+                <a href="https://www.linkedin.com/in/arnold-kankeu" target="_blank" rel="noopener">LinkedIn — Arnold Kankeu</a>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-6);" aria-hidden="true">
+                    <polyline points="8 6 2 12 8 18" />
+                    <polyline points="16 6 22 12 16 18" />
+                </svg>
+                <a href="https://github.com/arnoldkankeu29" target="_blank" rel="noopener">GitHub — arnoldkankeu29</a>
+            </li>
+            <li>
+                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rainbow-1);" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m4 7 8 6 8-6" />
+                </svg>
+                <a href="mailto:arnoldkankeu29@gmail.com">arnoldkankeu29@gmail.com</a>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        <!-- ✏️ EDIT: sign your work. -->
+        <p>
+            Made with care by Arnold Ronyl Takougoum Kankeu at ODSA 2026 — thanks for stopping by
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" style="color: var(--rainbow-1);" aria-hidden="true">
+                <path d="M12 21s-7.5-4.6-10-9.2C.6 8.6 2 5 5.5 5c2 0 3.4 1.1 4.1 2.4L12 10l2.4-2.6C15.1 6.1 16.5 5 18.5 5 22 5 23.4 8.6 22 11.8 19.5 16.4 12 21 12 21z" />
+            </svg>
+        </p>
+    </footer>
+
+</body>
+</html>
